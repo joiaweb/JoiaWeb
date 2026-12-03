@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JoiaWeb | Páginas profissionais para negócios locais</title>
+<meta name="description" content="A JoiaWeb cria a página profissional do seu negócio, com botão direto para o WhatsApp, mapa de localização e entrega em até 48 horas úteis.">
+<meta name="theme-color" content="#0B0F17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JoiaWeb | Páginas profissionais para negócios locais">
+<meta property="og:description" content="Páginas profissionais que transformam buscas locais em clientes no WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0F17'/%3E%3Cpath d='M10 8h12l5 7-11 11L5 15z' fill='none' stroke='%23D4A63A' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!--
+  ============================================================
+  ANTES DE PUBLICAR, SUBSTITUA ESTES DOIS LINKS (Ctrl+F / Cmd+F):
+
+  [LINK_WHATSAPP]  ->  seu link do WhatsApp Business
+                       Exemplo: https://wa.me/5531999999999?text=Ol%C3%A1!%20Quero%20uma%20p%C3%A1gina%20profissional
+  [LINK_KIWIFY]    ->  seu link de checkout da Kiwify
+                       Exemplo: https://pay.kiwify.com.br/xxxxxxx
+
+  Paleta: fundo #0B0F17 | superfície #111827 | texto #FFFFFF
+          texto secundário #94A3B8 | dourado #D4A63A
+  ============================================================
+-->
+
+<style>
+  :root {
+    --bg: #0B0F17;
+    --surface: #111827;
+    --line: rgba(148, 163, 184, 0.2);
+    --text: #FFFFFF;
+    --muted: #94A3B8;
+    --gold: #D4A63A;
+    --gold-soft: rgba(212, 166, 58, 0.12);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --maxw: 72rem;
+    --pad: clamp(1.25rem, 5vw, 2.5rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  ul, ol { list-style: none; padding: 0; }
+
+  .wrap { width: min(100% - 2 * var(--pad), var(--maxw)); margin-inline: auto; }
+
+  .skip {
+    position: absolute; left: 1rem; top: -4rem; z-index: 50;
+    background: #fff; color: var(--bg); padding: .6rem 1rem; border-radius: .4rem; font-weight: 600;
+  }
+  .skip:focus { top: 1rem; }
+
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* ---------- Botões ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 2.9rem; padding: 0 1.4rem;
+    border: 1px solid transparent; border-radius: .5rem;
+    font: 600 .95rem/1 var(--sans); text-decoration: none; cursor: pointer;
+    transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .btn-primary { background: #fff; color: var(--bg); }
+  .btn-primary:hover { background: #E5E7EB; }
+  .btn-ghost { border-color: rgba(255, 255, 255, .28); color: #fff; }
+  .btn-ghost:hover { border-color: #fff; }
+  .btn-sm { min-height: 2.5rem; padding: 0 1.1rem; font-size: .9rem; }
+
+  /* ---------- Cabeçalho ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(11, 15, 23, .88);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 4.1rem; gap: 1rem; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font: 600 1.4rem/1 var(--serif); letter-spacing: .01em; }
+  .brand svg { width: 1.5rem; height: 1.5rem; }
+  .nav { display: none; gap: 2rem; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: .92rem; transition: color .2s; }
+  .nav a:hover { color: #fff; }
+  @media (min-width: 48rem) { .nav { display: flex; } }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; padding-block: clamp(3rem, 9vw, 6.5rem); }
+  .hero-grid { display: grid; gap: 3.5rem; align-items: center; }
+  @media (min-width: 56rem) { .hero-grid { grid-template-columns: 1.2fr .8fr; gap: 4rem; } }
+
+  .hero h1 {
+    font: 500 clamp(2.1rem, 6.2vw, 3.7rem)/1.1 var(--serif);
+    letter-spacing: -.012em; max-width: 17em; text-wrap: balance;
+  }
+  .hero .lead { margin-top: 1.5rem; color: var(--muted); font-size: clamp(1.02rem, 2.2vw, 1.15rem); max-width: 34rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+  .hero .note { margin-top: 1.25rem; color: var(--muted); font-size: .9rem; }
+
+  [data-seq] { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 100ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* Visual do hero: busca -> página -> WhatsApp */
+  .visual { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .facet { position: absolute; inset: 50% auto auto 50%; width: 130%; max-width: 38rem; transform: translate(-50%, -48%); color: var(--gold); opacity: .22; pointer-events: none; }
+  .search {
+    position: relative; z-index: 1; display: flex; align-items: center; gap: .65rem;
+    width: min(17.5rem, 82vw); padding: .7rem 1.1rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    color: var(--muted); font-size: .92rem;
+  }
+  .search svg { width: 1rem; height: 1rem; flex: none; }
+  .link-line { position: relative; z-index: 1; width: 1px; height: 1.5rem; background: var(--gold); }
+  .phone {
+    position: relative; z-index: 1; width: min(17.5rem, 82vw);
+    padding: .55rem; background: #0D121D; border: 1px solid rgba(255, 255, 255, .18); border-radius: 2rem;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
+  }
+  .screen { background: #fff; color: var(--bg); border-radius: 1.5rem; overflow: hidden; font-size: .75rem; line-height: 1.3; }
+  .m-bar { display: flex; align-items: center; justify-content: space-between; padding: .85rem 1rem; border-bottom: 1px solid #E5E7EB; }
+  .m-name { font-weight: 700; font-size: .82rem; }
+  .m-wa { background: #0B7A43; color: #fff; font-weight: 600; font-size: .66rem; padding: .25rem .6rem; border-radius: 999px; }
+  .m-hero { padding: 1.1rem 1rem .4rem; }
+  .m-line { display: block; height: .9rem; background: var(--bg); border-radius: .2rem; margin-bottom: .45rem; }
+  .m-line.w80 { width: 80%; } .m-line.w55 { width: 55%; }
+  .m-line.soft { height: .5rem; background: #CBD5E1; width: 90%; }
+  .m-btn { display: block; margin-top: .9rem; padding: .65rem; background: var(--bg); color: #fff; font-weight: 600; text-align: center; border-radius: .4rem; }
+  .m-rows { padding: .8rem 1rem 0; display: grid; gap: .4rem; }
+  .m-row { height: 2rem; background: #F1F5F9; border-radius: .4rem; }
+  .m-map {
+    position: relative; margin: .9rem 1rem 1rem; height: 5.5rem; border-radius: .5rem; background-color: #E2E8F0;
+    background-image: linear-gradient(#CBD5E1 1px, transparent 1px), linear-gradient(90deg, #CBD5E1 1px, transparent 1px);
+    background-size: 1.2rem 1.2rem;
+  }
+  .m-pin { position: absolute; left: 50%; top: 38%; width: .9rem; height: .9rem; background: var(--gold); border: 2px solid #fff; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+  .m-map span:last-child { position: absolute; left: .6rem; bottom: .45rem; font-weight: 600; font-size: .68rem; }
+
+  /* ---------- Seções ---------- */
+  .section { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+  .section-head { max-width: 38rem; margin-bottom: clamp(2rem, 5vw, 3.25rem); }
+  .section-head h2 { font: 500 clamp(1.75rem, 4.2vw, 2.6rem)/1.15 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
+  .section-head p { margin-top: 1rem; color: var(--muted); }
+
+  /* Como funciona */
+  .steps { display: grid; gap: 2.25rem; }
+  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+  .step { position: relative; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .step::before { content: ""; position: absolute; top: -1px; left: 0; width: 2.75rem; height: 2px; background: var(--gold); }
+  .step .num { display: block; font: 500 2.4rem/1 var(--serif); color: var(--gold); margin-bottom: 1rem; }
+  .step h3 { font: 500 1.4rem/1.25 var(--serif); margin-bottom: .6rem; }
+  .step p { color: var(--muted); }
+
+  /* Pacote */
+  .package {
+    display: grid; gap: 2.5rem; padding: clamp(1.5rem, 4.5vw, 3.25rem);
+    background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--gold); border-radius: .75rem;
+  }
+  @media (min-width: 52rem) { .package { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; } }
+  .package h3 { font: 500 clamp(1.7rem, 4vw, 2.2rem)/1.15 var(--serif); letter-spacing: -.01em; }
+  .package .desc { margin-top: 1rem; color: var(--muted); max-width: 30rem; }
+  .package .scope { margin-top: 1rem; font-weight: 600; }
+  .package .actions { margin-top: 1.75rem; }
+
+  .includes li { display: flex; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .includes li:first-child { padding-top: 0; }
+  .includes li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .includes svg { flex: none; width: 1.3rem; height: 1.3rem; margin-top: .2rem; color: var(--gold); }
+  .includes strong { display: block; font-weight: 600; }
+  .includes span { color: var(--muted); font-size: .95rem; }
+
+  /* Nichos */
+  .niches { display: grid; column-gap: 3.5rem; }
+  @media (min-width: 40rem) { .niches { grid-template-columns: 1fr 1fr; } }
+  .niche { display: flex; gap: 1.1rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+  .niche .ico { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .6rem; background: var(--gold-soft); color: var(--gold); }
+  .niche .ico svg { width: 1.35rem; height: 1.35rem; }
+  .niche h3 { font: 600 1.1rem/1.3 var(--sans); margin-bottom: .35rem; }
+  .niche p { color: var(--muted); font-size: .96rem; max-width: 26rem; }
+
+  /* ---------- Rodapé ---------- */
+  .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem; color: var(--muted); font-size: .92rem; }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+  .site-footer .brand { color: var(--text); font-size: 1.2rem; margin-bottom: .4rem; }
+  .site-footer a { color: var(--text); text-underline-offset: 3px; }
+  .copy { margin-top: 2rem; font-size: .85rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    [data-seq] { animation: none; }
+    .btn, .nav a { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- ============ CABEÇALHO ============ -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#topo" aria-label="JoiaWeb, início">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#D4A63A" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z M2 9h20 M9 9l3 12 3-12 M9 9l3-6 3 6"/></svg>
+      JoiaWeb
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#pacote">Pacote</a>
+      <a href="#nichos">Nichos atendidos</a>
+    </nav>
+    <!-- Substitua [LINK_WHATSAPP] pelo seu link do WhatsApp Business -->
+    <a class="btn btn-primary btn-sm" href="[LINK_WHATSAPP]" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="topo">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 data-seq style="--i:0">Páginas profissionais que transformam buscas locais em clientes no WhatsApp.</h1>
+        <p class="lead" data-seq style="--i:1">A JoiaWeb cria a página única do seu negócio, bonita no celular e no computador, com um botão que leva o cliente direto para o seu WhatsApp.</p>
+        <div class="actions" data-seq style="--i:2">
+          <a class="btn btn-primary" href="#pacote">Quero minha página</a>
+          <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <p class="note" data-seq style="--i:3">Entrega em até 48 horas úteis após o briefing.</p>
+      </div>
+
+      <!-- Ilustração: busca local -> página -> WhatsApp (decorativa) -->
+      <div class="visual" aria-hidden="true" data-seq style="--i:2">
+        <svg class="facet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".18" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z M2 9h20 M9 9l3 12 3-12 M9 9l3-6 3 6"/></svg>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span>clínica perto de mim</span>
+        </div>
+        <span class="link-line"></span>
+        <div class="phone">
+          <div class="screen">
+            <div class="m-bar"><span class="m-name">Sua Empresa</span><span class="m-wa">WhatsApp</span></div>
+            <div class="m-hero">
+              <span class="m-line w80"></span>
+              <span class="m-line w55"></span>
+              <span class="m-line soft"></span>
+              <span class="m-line soft" style="width:70%"></span>
+              <span class="m-btn">Chamar no WhatsApp</span>
+            </div>
+            <div class="m-rows"><span class="m-row"></span><span class="m-row"></span><span class="m-row"></span></div>
+            <div class="m-map"><span class="m-pin"></span><span>Como chegar</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMO FUNCIONA ============ -->
+  <section class="section" id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Do briefing ao link no ar em 3 passos</h2>
+        <p>Tudo acontece pelo WhatsApp, do primeiro contato até a entrega da sua página.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="num">1</span>
+          <h3>Briefing rápido</h3>
+          <p>Você nos envia os dados da empresa pelo WhatsApp: nome, endereço, horário, serviços e, se tiver, logotipo e fotos.</p>
+        </li>
+        <li class="step">
+          <span class="num">2</span>
+          <h3>Criação sob medida</h3>
+          <p>Montamos a página única do seu negócio com as suas informações, pronta para celular e computador.</p>
+        </li>
+        <li class="step">
+          <span class="num">3</span>
+          <h3>Publicação em até 48h</h3>
+          <p>Em até 48 horas úteis após o briefing, sua página vai ao ar. Você recebe o link para colocar no Instagram, no Google Meu Negócio e no WhatsApp.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PACOTE ============ -->
+  <section class="section" id="pacote">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Um pacote, escopo fechado</h2>
+        <p>Você sabe exatamente o que vai receber antes de contratar.</p>
+      </div>
+      <div class="package">
+        <div>
+          <h3>Página Profissional Expressa</h3>
+          <p class="desc">Uma página única para o seu negócio ser encontrado e para o cliente chamar direto no WhatsApp.</p>
+          <p class="scope">Entrega em até 48 horas úteis após o briefing.</p>
+          <div class="actions">
+            <!-- Substitua [LINK_KIWIFY] pelo link de checkout -->
+            <a class="btn btn-primary" href="[LINK_KIWIFY]" target="_blank" rel="noopener">Contratar agora</a>
+            <!-- Substitua [LINK_WHATSAPP] pelo link do WhatsApp Business -->
+            <a class="btn btn-ghost" href="[LINK_WHATSAPP]" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a>
+          </div>
+        </div>
+        <ul class="includes">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <div><strong>Design responsivo</strong><span>Funciona bem no celular e no computador.</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <div><strong>Botão direto para WhatsApp</strong><span>O cliente toca e a conversa abre no seu número.</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <div><strong>Mapa e localização</strong><span>Endereço e mapa para o cliente chegar até você.</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <div><strong>Até 2 rodadas de ajustes</strong><span>Você revisa a página e nós ajustamos, em até duas rodadas.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NICHOS ============ -->
+  <section class="section" id="nichos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Feita para negócios locais</h2>
+        <p>O mesmo formato direto atende segmentos diferentes. Estes são alguns dos que atendemos.</p>
+      </div>
+      <div class="niches">
+        <article class="niche">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div><h3>Clínicas e Saúde</h3><p>Especialidades, endereço e horários à mão, com um toque para marcar consulta pelo WhatsApp.</p></div>
+        </article>
+        <article class="niche">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div>
+          <div><h3>Estética e Beleza</h3><p>Serviços em destaque e fotos do espaço, com agendamento direto no WhatsApp.</p></div>
+        </article>
+        <article class="niche">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <div><h3>Serviços e Oficinas</h3><p>Serviços listados, localização no mapa e pedido de orçamento em um toque.</p></div>
+        </article>
+        <article class="niche">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="1.5"/><path d="M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></div>
+          <div><h3>Escritórios e Consultoria</h3><p>Áreas de atuação e credibilidade profissional, com contato direto para novos clientes.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D4A63A" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z M2 9h20 M9 9l3 12 3-12 M9 9l3-6 3 6"/></svg>
+          JoiaWeb
+        </div>
+        <p>Criação de Páginas Profissionais</p>
+      </div>
+      <p>Suporte e atendimento:<br><a href="mailto:joia.web.contato@gmail.com">joia.web.contato@gmail.com</a></p>
+    </div>
+    <p class="copy">© <span id="ano">2026</span> JoiaWeb. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  // Atualiza o ano do rodapé automaticamente
+  document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
